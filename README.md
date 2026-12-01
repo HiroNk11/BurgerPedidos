@@ -1,5 +1,7 @@
 # BurgerPedidos
 
+[English](README.en.md) · [Español](README.md)
+
 Tienda y panel interactivos con pedidos y pagos ficticios; sin registro ni cobros reales.
 
 Plataforma gastronómica con tienda web/móvil en React Native y Expo, API en ASP.NET Core .NET 10, Entity Framework Core y SQL Server, y panel del negocio en React.
