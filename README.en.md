@@ -16,6 +16,14 @@ These screenshots show fictional data in the public demo.
 
 ![Cart and checkout with coupon, delivery and simulated payment](docs/screenshots/flujo-principal.png)
 
+## Public showcase scope
+
+The browser demo mirrors the current ordering rules: catalog, automatic 15% promotion from $25,000, non-stacking DEMO20 coupon (three uses), delivery/pickup, separate payment and order states, tracking, cancellation and reordering. Fictional data is stored only in this browser. Mercado Pago, transfers, emails and WhatsApp are simulated; the showcase does not exercise SQL transactions or production authentication.
+
+The UI uses flat surfaces, 1px borders, 6px corners, system fonts and tabular amounts. The screenshots above are reproducibly captured at 1440×1080.
+
+Validation: 135 backend checks including real SQL Server; 31 mobile state tests; 17 static-demo domain tests; two Playwright journeys with WCAG AA checks on desktop and mobile. See [the demo guide](demo/README.md) for reproduction and publication.
+
 ## Structure
 
 - `demo/`: standalone static commercial showcase, separate from the backend.

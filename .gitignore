@@ -24,3 +24,7 @@ App_Data/
 *.jks
 # Panel generado
 gastronomia-saas/src/Gastronomia.Api/wwwroot/admin/
+
+# Browser validation artifacts
+test-results/
+playwright-report/
