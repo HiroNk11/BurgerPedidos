@@ -57,3 +57,7 @@ npm run test:state
 ```
 
 This repository contains the current food-ordering adaptation, without the retail reference project's history or modules. Detailed module documents retain their original language; the main project overview is available in both languages.
+
+## FinOps / Costos
+
+[Default-safe external services, offline operation and hosting limits / Proveedores externos, ejecución offline y límites de hosting](FINOPS.md).

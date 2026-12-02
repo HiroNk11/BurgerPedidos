@@ -18,6 +18,7 @@ public sealed class LocalMailboxEmailSender(IWebHostEnvironment env):ITransactio
 }
 public sealed class ResendEmailSender(HttpClient http,IConfiguration config):ITransactionalEmailSender{
  public async Task<string> SendAsync(OutgoingEmail email,CancellationToken ct){
+  if (!config.GetValue<bool>("Email:EnableExternalProvider")) throw new InvalidOperationException("External email requires explicit opt-in.");
   string key=config["Email:ResendApiKey"]??Environment.GetEnvironmentVariable("RESEND_API_KEY")??throw new InvalidOperationException("Configurar la clave de Resend en el servidor.");
   string from=config["Email:From"]??throw new InvalidOperationException("Configurar un remitente verificado.");
   using var request=new HttpRequestMessage(HttpMethod.Post,"https://api.resend.com/emails");request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",key);request.Headers.Add("Idempotency-Key","order-event-"+email.EventId);

@@ -13,8 +13,14 @@ internal static class MercadoPagoChecks
     {
         var now = new DateTimeOffset(2026,11,12,12,0,0,TimeSpan.Zero);
         var tenantId=Guid.NewGuid();var orderId=Guid.NewGuid();var paymentId=Guid.NewGuid();
-        MercadoPagoOptions Options() => new() {AccessToken="TEST-TOKEN-NO-REAL",WebhookSecret="secreto-exclusivo-de-tests",TenantId=tenantId,CollectorId="42",Sandbox=true,NotificationUrl="https://api.example.com/api/webhooks/pagos",SuccessUrl="https://shop.example.com/success",FailureUrl="https://shop.example.com/failure",PendingUrl="https://shop.example.com/pending"};
+        MercadoPagoOptions Options() => new() {EnableExternalProvider=true,AccessToken="TEST-TOKEN-NO-REAL",WebhookSecret="secreto-exclusivo-de-tests",TenantId=tenantId,CollectorId="42",Sandbox=true,NotificationUrl="https://api.example.com/api/webhooks/pagos",SuccessUrl="https://shop.example.com/success",FailureUrl="https://shop.example.com/failure",PendingUrl="https://shop.example.com/pending"};
         async Task Fails<T>(Func<Task> action,string label) where T:Exception {try{await action();}catch(T){check(true,label);return;}throw new Exception("FAIL: "+label);}
+        var noOptIn=Options(); noOptIn.EnableExternalProvider=false;
+        await Fails<InvalidOperationException>(()=>{noOptIn.Validate();return Task.CompletedTask;},"external payments require explicit opt-in");
+        var prodToken=Options(); prodToken.AccessToken="APP_USR-test-fixture-not-real";
+        await Fails<InvalidOperationException>(()=>{prodToken.Validate();return Task.CompletedTask;},"APP_USR credentials blocked outside Production");
+        var live=Options(); live.Sandbox=false;
+        await Fails<InvalidOperationException>(()=>{live.Validate();return Task.CompletedTask;},"non-production rejects live checkout");
         var missing=Options();missing.AccessToken="";
         await Fails<InvalidOperationException>(()=>{_ = new MercadoPagoGateway(new HttpClient(),missing,new FixedTime(now));return Task.CompletedTask;},"Mercado Pago falla al inicializar sin AccessToken");
         missing=Options();missing.WebhookSecret="";
