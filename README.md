@@ -59,3 +59,7 @@ npm run test:state
 ```
 
 Este repositorio contiene la adaptación gastronómica actual, sin el historial ni los módulos del proyecto retail de referencia.
+
+## FinOps / Costos
+
+[Default-safe external services, offline operation and hosting limits / Proveedores externos, ejecución offline y límites de hosting](FINOPS.md).

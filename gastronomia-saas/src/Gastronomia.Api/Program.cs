@@ -35,6 +35,7 @@ builder.Services.AddScoped<IUserProductsService, UserProductsService>();
 builder.Services.AddScoped<IPaymentReconciler, PaymentReconciler>();
 builder.Services.AddScoped<IOnlinePaymentsService, OnlinePaymentsService>();
 var paymentProvider = builder.Configuration["Payments:Provider"] ?? "Disabled";
+if (!builder.Environment.IsProduction() && (builder.Configuration["MercadoPago:AccessToken"] ?? "").StartsWith("APP_USR-", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("APP_USR credentials are blocked outside Production; use local simulation.");
 if (paymentProvider == "DevelopmentHmac")
 {
     if (!builder.Environment.IsDevelopment()) throw new InvalidOperationException("La pasarela simulada solo se permite en Development.");
@@ -43,6 +44,7 @@ if (paymentProvider == "DevelopmentHmac")
 else if (paymentProvider == "MercadoPago")
 {
     var mercadoPago = builder.Configuration.GetSection("MercadoPago").Get<MercadoPagoOptions>() ?? new();
+    mercadoPago.ProductionEnvironment = builder.Environment.IsProduction();
     mercadoPago.Validate(); // Fail fast antes de arrancar, sin imprimir los secretos.
     builder.Services.AddSingleton(mercadoPago);
     builder.Services.AddHttpClient<IPaymentGateway, MercadoPagoGateway>(client => client.Timeout = TimeSpan.FromSeconds(8))
@@ -66,7 +68,7 @@ builder.Services.AddCustomerAccounts();
 builder.Services.AddSingleton<OrderEvents>();
 var emailProvider=builder.Configuration["Email:Provider"]??"Local";
 if(emailProvider.Equals("Local",StringComparison.OrdinalIgnoreCase)) {if(!builder.Environment.IsDevelopment())throw new InvalidOperationException("El buzón local solo se permite en desarrollo. Configurar Email__Provider=Resend.");builder.Services.AddScoped<ITransactionalEmailSender,LocalMailboxEmailSender>();}
-else if(emailProvider.Equals("Resend",StringComparison.OrdinalIgnoreCase)) builder.Services.AddHttpClient<ITransactionalEmailSender,ResendEmailSender>(client=>client.Timeout=TimeSpan.FromSeconds(30));
+else if(emailProvider.Equals("Resend",StringComparison.OrdinalIgnoreCase)) { if (!builder.Configuration.GetValue<bool>("Email:EnableExternalProvider")) throw new InvalidOperationException("External email requires Email:EnableExternalProvider=true."); builder.Services.AddHttpClient<ITransactionalEmailSender,ResendEmailSender>(client=>client.Timeout=TimeSpan.FromSeconds(30)); }
 else throw new InvalidOperationException("Proveedor de email desconocido.");
 builder.Services.AddCors(o=>o.AddPolicy("Expo",policy=>policy.WithOrigins(builder.Configuration.GetSection("Checkout:Origins").Get<string[]>()??new[]{"http://localhost:8081","http://127.0.0.1:8081","http://192.168.0.249:8081","http://localhost:8082","http://127.0.0.1:8082","http://192.168.0.249:8082","http://localhost:8091","http://127.0.0.1:8091"}).WithMethods("GET","POST","PUT","DELETE").AllowAnyHeader()));
 builder.Services.AddHostedService<OutboxSimulationWorker>();

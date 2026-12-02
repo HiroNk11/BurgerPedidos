@@ -2,14 +2,19 @@ name: Static demo validation
 on:
   push:
     branches: [main]
-    paths: ["demo/**", ".github/workflows/demo.yml"]
+    paths: ["demo/**", "gastronomia-saas/**", ".github/workflows/demo.yml"]
   pull_request:
-    paths: ["demo/**", ".github/workflows/demo.yml"]
+    paths: ["demo/**", "gastronomia-saas/**", ".github/workflows/demo.yml"]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   browser:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: demo
@@ -26,3 +31,16 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: gastronomia-saas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build Gastronomia.slnx -c Release -warnaserror
+      - run: dotnet run --project tests/Gastronomia.Checks -c Release --no-build

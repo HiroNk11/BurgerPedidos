@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     environment:
       ACCEPT_EULA: ${ACCEPT_EULA:?Completar ACCEPT_EULA en el archivo externo}
-      MSSQL_PID: ${MSSQL_PID:?Configurar edicion SQL Server}
+      MSSQL_PID: ${MSSQL_PID:-Developer}
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Configurar password de bootstrap}
     volumes:
       - sql-data:/var/opt/mssql
@@ -46,7 +46,7 @@ services:
     ports:
       - "127.0.0.1:${API_PORT:-8080}:8080"
     environment:
-      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_ENVIRONMENT: ${APP_ENVIRONMENT:-Development}
       ConnectionStrings__SqlServer: ${SQLSERVER_APP_CONNECTION_STRING:?Configurar conexion con usuario gastronomia_api}
       AllowedHosts: ${ALLOWED_HOSTS:?Configurar dominio publico}
       Authentication__Authority: ${STAFF_OIDC_AUTHORITY:?Configurar OIDC del panel}
@@ -57,19 +57,21 @@ services:
       CustomerAuth__Audience: ${CUSTOMER_JWT_AUDIENCE:?Configurar audience}
       Checkout__Origins__0: ${CUSTOMER_WEB_ORIGIN:?Configurar origen web}
       ReverseProxy__KnownProxy: ${TRUSTED_PROXY_IP:?Configurar IP del proxy confiable}
-      Email__Provider: Resend
-      Email__ResendApiKey: ${RESEND_API_KEY:?Configurar Resend}
-      Email__From: ${RESEND_FROM:?Configurar remitente verificado}
-      Payments__Provider: MercadoPago
-      MercadoPago__AccessToken: ${MERCADOPAGO_ACCESS_TOKEN:?Configurar Access Token}
-      MercadoPago__WebhookSecret: ${MERCADOPAGO_WEBHOOK_SECRET:?Configurar secreto de Webhooks}
+      Email__Provider: ${EMAIL_PROVIDER:-Local}
+      Email__EnableExternalProvider: ${ENABLE_EXTERNAL_EMAIL:-false}
+      Email__ResendApiKey: ${RESEND_API_KEY:-}
+      Email__From: ${RESEND_FROM:-}
+      Payments__Provider: ${PAYMENTS_PROVIDER:-Disabled}
+      MercadoPago__EnableExternalProvider: ${ENABLE_EXTERNAL_PAYMENTS:-false}
+      MercadoPago__AccessToken: ${MERCADOPAGO_ACCESS_TOKEN:-}
+      MercadoPago__WebhookSecret: ${MERCADOPAGO_WEBHOOK_SECRET:-}
       MercadoPago__TenantId: ${MERCADOPAGO_TENANT_ID:?Configurar tenant}
-      MercadoPago__CollectorId: ${MERCADOPAGO_COLLECTOR_ID:?Configurar vendedor}
+      MercadoPago__CollectorId: ${MERCADOPAGO_COLLECTOR_ID:-}
       MercadoPago__Sandbox: ${MERCADOPAGO_SANDBOX:?Configurar true para staging o false para produccion}
-      MercadoPago__NotificationUrl: ${MERCADOPAGO_NOTIFICATION_URL:?Configurar webhook HTTPS}
-      MercadoPago__SuccessUrl: ${MERCADOPAGO_SUCCESS_URL:?Configurar retorno exitoso}
-      MercadoPago__FailureUrl: ${MERCADOPAGO_FAILURE_URL:?Configurar retorno fallido}
-      MercadoPago__PendingUrl: ${MERCADOPAGO_PENDING_URL:?Configurar retorno pendiente}
+      MercadoPago__NotificationUrl: ${MERCADOPAGO_NOTIFICATION_URL:-}
+      MercadoPago__SuccessUrl: ${MERCADOPAGO_SUCCESS_URL:-}
+      MercadoPago__FailureUrl: ${MERCADOPAGO_FAILURE_URL:-}
+      MercadoPago__PendingUrl: ${MERCADOPAGO_PENDING_URL:-}
     volumes:
       - api-data:/app/App_Data
     networks: [backend]

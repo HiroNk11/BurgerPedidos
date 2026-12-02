@@ -2,6 +2,8 @@ namespace Gastronomia.Infrastructure;
 
 public sealed class MercadoPagoOptions
 {
+    public bool EnableExternalProvider { get; set; }
+    public bool ProductionEnvironment { get; set; } // Set by the API host after binding.
     public string AccessToken { get; set; } = "";
     public string WebhookSecret { get; set; } = "";
     // Una credencial de vendedor se limita explícitamente al comercio configurado.
@@ -16,6 +18,8 @@ public sealed class MercadoPagoOptions
     public int SignatureToleranceSeconds { get; set; } = 300;
     public void Validate()
     {
+        if (!EnableExternalProvider) throw new InvalidOperationException("External payments require explicit opt-in.");
+        if (!ProductionEnvironment && (!Sandbox || AccessToken.StartsWith("APP_USR-", StringComparison.OrdinalIgnoreCase))) throw new InvalidOperationException("Non-production requires sandbox credentials; APP_USR tokens are conservatively blocked.");
         if (string.IsNullOrWhiteSpace(AccessToken)) throw new InvalidOperationException("Configurar MercadoPago__AccessToken en el servidor.");
         if (string.IsNullOrWhiteSpace(WebhookSecret)) throw new InvalidOperationException("Configurar MercadoPago__WebhookSecret en el servidor.");
         if (TenantId == Guid.Empty) throw new InvalidOperationException("Configurar MercadoPago__TenantId para el vendedor.");
