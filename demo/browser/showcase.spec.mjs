@@ -108,3 +108,23 @@ test("responsive storefront and business panel keep contrast and viewport width"
     ).toBe(true);
   }
 });
+
+test("favorites and sales ranking reflect only browser orders", async ({ page }) => {
+  await page.goto("/");
+  const ranking = page.getByRole("region", { name: "Más pedidos", exact: true });
+  await expect(ranking).toContainText("Doble Bacon");
+  await page.locator("#menu").scrollIntoViewIfNeeded();
+  await capture(page, "catalogo-y-ranking.png");
+  await page.getByRole("button", { name: "Filtrar mis favoritas" }).click();
+  await expect(page.locator(".product-card")).toHaveCount(2);
+  await page.getByRole("button", { name: "Quitar de favoritos: La Clásica" }).click();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await page.getByRole("button", { name: "Filtrar mis favoritas" }).click();
+  for (let i=0;i<3;i++) await page.getByRole("button", {name:"Agregar La Clásica",exact:true}).click();
+  await page.locator("#cart").getByRole("button", {name:"Continuar pedido"}).click();
+  await page.getByRole("button", {name:"Crear pedido de prueba"}).click();
+  await page.getByRole("button", {name:"Cerrar",exact:true}).click();
+  await expect(ranking.locator("li").first()).toContainText("La Clásica");
+  await expect(ranking.locator("li").first()).toContainText("3 unidades");
+  await audit(page);
+});

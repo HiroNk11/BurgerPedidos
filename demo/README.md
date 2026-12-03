@@ -26,7 +26,7 @@ node scripts/serve.mjs
 
 Open http://127.0.0.1:8094. System fonts avoid external font requests. Source: `domain.js`, `app.js`, `style.css`, `theme-dark.css`. / Fuentes del sistema sin peticiones externas.
 
-17 domain tests and two complete browser tests cover discount selection, expiry, caps, pickup/delivery, checkout, payment approval, lifecycle, persisted history, responsive layout and WCAG AA checks. To regenerate 1440×1080 images in `../docs/screenshots/`:
+18 domain tests and three complete browser tests cover discount selection, expiry, caps, pickup/delivery, checkout, payment approval, lifecycle, persisted history, responsive layout and WCAG AA checks. To regenerate 1440×1080 images in `../docs/screenshots/`:
 
 ```powershell
 $env:UPDATE_SCREENSHOTS='1'
@@ -38,3 +38,9 @@ npm run test:browser
 The existing public URL is hosted on Sites. Preserve `.openai/hosting.json`, synchronize the tested demo source to that Site, build and deploy its saved version. GitHub CI validates the demo; pushing to GitHub does not automatically deploy Sites. No production credentials are required.
 
 La URL pública existente está alojada en Sites. Conservar `.openai/hosting.json`, sincronizar la fuente verificada, compilar y desplegar la versión guardada. El CI valida la demo; un push a GitHub no actualiza Sites automáticamente. No se requieren credenciales de producción.
+
+## Current release / Versión actual
+
+The sales ranking sums quantities from non-cancelled fictional orders, updates after checkout, and is independent of saved favorites. Flat 1px surfaces and 6px corners retain existing accessible actions. Main CI exports `burger-static-demo` for one day; it does not automatically publish the separate Sites mirror. Sync the tested source and deploy the matching archive to update the existing public URL. No payment, notification or AI provider is called by this static build; [FINOPS](../FINOPS.md) remains unchanged.
+
+El ranking suma cantidades de pedidos ficticios no cancelados y se actualiza al confirmar; los favoritos son independientes. CI en main exporta `burger-static-demo` durante un día, sin publicar automáticamente el espejo de Sites. Para actualizar la URL existente se sincroniza la fuente verificada y se despliega su archivo compilado. La demo no llama a pagos, notificaciones ni IA externos.

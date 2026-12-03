@@ -18,11 +18,11 @@ These screenshots show fictional data in the public demo.
 
 ## Public showcase scope
 
-The browser demo mirrors the current ordering rules: catalog, automatic 15% promotion from $25,000, non-stacking DEMO20 coupon (three uses), delivery/pickup, separate payment and order states, tracking, cancellation and reordering. Fictional data is stored only in this browser. Mercado Pago, transfers, emails and WhatsApp are simulated; the showcase does not exercise SQL transactions or production authentication.
+The browser demo mirrors the current ordering rules: catalog, persisted favorites, session-based most-ordered ranking (excluding cancelled orders), automatic 15% promotion from $25,000, non-stacking DEMO20 coupon (three uses), delivery/pickup, separate payment and order states, tracking, cancellation and reordering. Fictional data is stored only in this browser. Mercado Pago, transfers, emails and WhatsApp are simulated; the showcase does not exercise SQL transactions or production authentication.
 
 The UI uses flat surfaces, 1px borders, 6px corners, system fonts and tabular amounts. The screenshots above are reproducibly captured at 1440×1080.
 
-Validation: 135 backend checks including real SQL Server; 31 mobile state tests; 17 static-demo domain tests; two Playwright journeys with WCAG AA checks on desktop and mobile. See [the demo guide](demo/README.md) for reproduction and publication.
+Validation: 138 backend checks including real SQL Server; 31 mobile state tests; 18 static-demo domain tests; three Playwright journeys with WCAG AA checks on desktop and mobile. See [the demo guide](demo/README.md) for reproduction and publication.
 
 ## Structure
 
@@ -61,3 +61,5 @@ This repository contains the current food-ordering adaptation, without the retai
 ## FinOps / Costos
 
 [Default-safe external services, offline operation and hosting limits / Proveedores externos, ejecución offline y límites de hosting](FINOPS.md).
+
+![Catalog, saved favorites and a ranking calculated from fictional session orders.](docs/screenshots/catalogo-y-ranking.png)

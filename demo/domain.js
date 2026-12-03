@@ -218,6 +218,22 @@ export function quote(cart, coupon = "", delivery = "Retiro", context = {}) {
     promotionName: promotion?.name ?? null,
   };
 }
+// Only actual, non-cancelled demo orders contribute; catalog tags are not sales.
+export function mostOrdered(orders, limit = 5) {
+  const counts = new Map();
+  for (const order of orders) {
+    if (order.state === "Cancelado") continue;
+    for (const line of order.lines) {
+      if (products.some((product) => product.id === line.id))
+        counts.set(line.id, (counts.get(line.id) || 0) + line.qty);
+    }
+  }
+  return products
+    .filter((product) => counts.has(product.id))
+    .map((product) => ({ ...product, ordered: counts.get(product.id) }))
+    .sort((a, b) => b.ordered - a.ordered || a.id.localeCompare(b.id))
+    .slice(0, limit);
+}
 export function seed(now = new Date()) {
   const previous = {
     ...quote({ bacon: 1, fries: 1, cola: 1 }),
