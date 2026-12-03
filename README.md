@@ -17,13 +17,15 @@ Capturas de la demo pública con datos ficticios; sin operaciones reales.
 ![Carrito y checkout con cupón, entrega y pago simulado](docs/screenshots/flujo-principal.png)
 
 
+![Catálogo, favoritos y ranking calculado sobre los pedidos ficticios de esta sesión.](docs/screenshots/catalogo-y-ranking.png)
+
 ## Alcance de la demo pública
 
-La demo del navegador refleja las reglas actuales: catálogo, promoción automática del 15% desde $25.000, cupón DEMO20 sin acumulación (tres usos), delivery/retiro, estados de pago y pedido independientes, seguimiento, cancelación y recompra. Los datos ficticios se guardan solo en este navegador. Mercado Pago, transferencias, emails y WhatsApp son simulados; la demo no ejecuta transacciones SQL ni autenticación de producción.
+La demo del navegador refleja las reglas actuales: catálogo, favoritos persistidos, ranking de más pedidos de la sesión (sin cancelados), promoción automática del 15% desde $25.000, cupón DEMO20 sin acumulación (tres usos), delivery/retiro, estados de pago y pedido independientes, seguimiento, cancelación y recompra. Los datos ficticios se guardan solo en este navegador. Mercado Pago, transferencias, emails y WhatsApp son simulados; la demo no ejecuta transacciones SQL ni autenticación de producción.
 
 La interfaz utiliza superficies planas, bordes de 1px, radios de 6px, fuentes del sistema e importes tabulares. Las capturas se regeneran a 1440×1080.
 
-Validación: 135 controles backend con SQL Server real; 31 pruebas de estado mobile; 17 pruebas de dominio de la demo; dos recorridos Playwright con controles WCAG AA en escritorio y móvil. Consultá la [guía de la demo](demo/README.md) para reproducirlos y publicar.
+Validación: 138 controles backend con SQL Server real; 31 pruebas de estado mobile; 18 pruebas de dominio de la demo; tres recorridos Playwright con controles WCAG AA en escritorio y móvil. Consultá la [guía de la demo](demo/README.md) para reproducirlos y publicar.
 
 ## Estructura
 

@@ -2442,3 +2442,19 @@ button svg {
     font-size: 42px;
   }
 }
+
+/* Store operations: compact hierarchy; photography carries the brand. */
+.hero { height: 320px; min-height: 280px; }
+.hero-content { padding: 28px 32px; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.hero h1 em { font-style: normal; }
+.sales-ranking { border-block: 1px solid var(--line); margin-bottom: 24px; padding: 16px 0; }
+.sales-ranking h3 { font-size: 18px; letter-spacing: -0.02em; margin-bottom: 8px; }
+.sales-ranking ol { list-style: none; margin: 0; padding: 0; }
+.sales-ranking li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.sales-ranking small { display: block; color: var(--muted); font-size: 14px; }
+.sales-ranking .small-button { flex-shrink: 0; border: 1px solid var(--line); }
+.product-content { padding: 16px; }
+.section-heading { margin-bottom: 20px; }
+.cart, .metric, .order-card { box-shadow: none; }
+@media(max-width:700px) { .hero-content { padding: 24px; } .sales-ranking li { flex-wrap: wrap; } }
